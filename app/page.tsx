@@ -6,7 +6,6 @@ import { Stats } from "@/app/components/Stats";
 import { Skills } from "@/app/components/Skills";
 import { Experience } from "@/app/components/Experience";
 import { Projects } from "@/app/components/Projects";
-import { Resume } from "@/app/components/Resume";
 import { Certifications } from "@/app/components/Certifications";
 import { Testimonials } from "@/app/components/Testimonials";
 import { Contact } from "@/app/components/Contact";
@@ -24,7 +23,6 @@ export default function App() {
       <Skills />
       <Experience />
       <Projects />
-      <Resume />
       <Certifications />
       <Testimonials />
       <Contact />

@@ -69,12 +69,7 @@ export function Navigation() {
               className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
             >
               Projects
-            </button>
-            <button
-              onClick={() => scrollToSection("resume")}
-              className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
-            >
-              Resume
+            
             </button>
             <button
               onClick={() => scrollToSection("certifications")}

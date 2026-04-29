@@ -22,7 +22,6 @@ export function MobileNav() {
     { id: "skills", label: "Skills" },
     { id: "experience", label: "Experience" },
     { id: "projects", label: "Projects" },
-    { id: "resume", label: "Resume" },
     { id: "certifications", label: "Certifications" },
     { id: "contact", label: "Contact" },
   ];

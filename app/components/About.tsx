@@ -25,7 +25,7 @@ export function About() {
           className="space-y-4 text-gray-600 leading-relaxed bg-white p-8 rounded-lg shadow-sm border border-gray-200"
         >
           <p>
-            I am a Junior Software Engineer and Data Analyst with a Bachelor's background in 
+            I am a  Software Developer and Data Analyst with a Bachelor's background in 
             Information Security. My experience spans IT support, data analysis, and software 
             development, with a strong interest in cybersecurity and data-driven problem solving.
           </p>

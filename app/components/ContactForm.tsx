@@ -5,24 +5,84 @@ import { motion } from "framer-motion";
 import { Mail, User, MessageSquare, Send } from "lucide-react";
 import { useState } from "react";
 
+const NAME_MAX_LENGTH = 60;
+const SUBJECT_MAX_LENGTH = 120;
+const MESSAGE_MAX_LENGTH = 1000;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+const RECIPIENT_EMAIL = "marycianamaxmillian@gmail.com";
+
 export function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    botcheck: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, you would send this data to a backend
-    console.log("Form submitted:", formData);
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 3000);
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      if (!WEB3FORMS_ACCESS_KEY) {
+        throw new Error(
+          "Email sending is not configured yet. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to your environment variables."
+        );
+      }
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: formData.subject,
+          from_name: formData.name,
+          email: formData.email,
+          replyto: formData.email,
+          to: RECIPIENT_EMAIL,
+          name: formData.name,
+          message: formData.message,
+          botcheck: formData.botcheck,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to send your message right now.");
+      }
+
+      setIsSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        botcheck: "",
+      });
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 3000);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to send your message right now.";
+      setErrorMessage(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -62,7 +122,7 @@ export function ContactForm() {
                 Message Sent Successfully!
               </h4>
               <p className="text-gray-600">
-                Thank you for reaching out. I'll get back to you soon.
+                Thank you for reaching out. I&apos;ll get back to you soon.
               </p>
             </motion.div>
           ) : (
@@ -84,10 +144,29 @@ export function ContactForm() {
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  maxLength={NAME_MAX_LENGTH}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
                   placeholder="Mary Max"
                 />
+                <p className="mt-2 text-right text-xs text-gray-500">
+                  {formData.name.length}/{NAME_MAX_LENGTH}
+                </p>
               </div>
+
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={Boolean(formData.botcheck)}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    botcheck: e.target.checked ? "true" : "",
+                  })
+                }
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
 
               <div>
                 <label
@@ -125,9 +204,13 @@ export function ContactForm() {
                   value={formData.subject}
                   onChange={handleChange}
                   required
+                  maxLength={SUBJECT_MAX_LENGTH}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
                   placeholder="Project Inquiry"
                 />
+                <p className="mt-2 text-right text-xs text-gray-500">
+                  {formData.subject.length}/{SUBJECT_MAX_LENGTH}
+                </p>
               </div>
 
               <div>
@@ -144,18 +227,29 @@ export function ContactForm() {
                   onChange={handleChange}
                   required
                   rows={5}
+                  maxLength={MESSAGE_MAX_LENGTH}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-none"
                   placeholder="Tell me about your project or inquiry..."
                 />
+                <p className="mt-2 text-right text-xs text-gray-500">
+                  {formData.message.length}/{MESSAGE_MAX_LENGTH}
+                </p>
               </div>
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold shadow-md flex items-center justify-center gap-2"
               >
                 <Send className="w-5 h-5" />
-                <span>Send Message</span>
+                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
               </button>
+
+              {errorMessage ? (
+                <p className="text-sm text-red-600 text-center">
+                  {errorMessage}
+                </p>
+              ) : null}
             </form>
           )}
         </motion.div>

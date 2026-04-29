@@ -8,7 +8,7 @@ export function Experience() {
   const experiences = [
     {
       type: "work",
-      title: "Junior Software Engineer",
+      title: "Software Developer",
       organization: "IT Knowledge Hub",
       period: "2025 - Present",
       description: "Participated in sprint-based learning and technical projects, applying software engineering and data analysis skills to real-world scenarios. Collaborated using Jira and GitHub workflows.",

@@ -132,6 +132,11 @@
     color: var(--foreground);
   }
 
+  body {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+
   /**
   * Default typography styles for HTML elements (h1-h4, p, label, button, input).
   * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
@@ -188,5 +193,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat);
+
 }

@@ -54,7 +54,7 @@ export function Home() {
               <div className="bg-white/10 backdrop-blur-sm p-4 rounded-full">
                 <Code2 className="w-8 h-8" />
               </div>
-              <span className="text-sm font-medium">Software Engineering</span>
+              <span className="text-sm font-medium">Software Development</span>
             </div>
             <div className="flex flex-col items-center gap-2 text-white">
               <div className="bg-white/10 backdrop-blur-sm p-4 rounded-full">
